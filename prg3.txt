@@ -1,0 +1,12 @@
+CREATE TABLE Course(
+    CourseID NUMBER PRIMARY KEY,
+    CourseName VARCHAR2(50),
+    Credits NUMBER
+);
+
+INSERT INTO Course VALUES(1,'DBMS',4);
+INSERT INTO Course VALUES(2,'Java',3);
+INSERT INTO Course VALUES(3,'Python',5);
+
+SELECT * FROM Course
+ORDER BY Credits DESC;

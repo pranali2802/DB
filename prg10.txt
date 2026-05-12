@@ -1,0 +1,35 @@
+CREATE TABLE Employee(
+    EmpID NUMBER PRIMARY KEY,
+    Name VARCHAR2(50),
+    Salary NUMBER
+);
+
+INSERT INTO Employee VALUES(101,'Rahul',30000);
+INSERT INTO Employee VALUES(102,'Sneha',40000);
+
+CREATE TABLE Employee_Audit(
+    EmpID NUMBER,
+    OldSalary NUMBER,
+    NewSalary NUMBER,
+    UpdateDate DATE
+);
+
+CREATE OR REPLACE TRIGGER Salary_Update
+AFTER UPDATE OF Salary ON Employee
+FOR EACH ROW
+BEGIN
+    INSERT INTO Employee_Audit
+    VALUES(
+        :OLD.EmpID,
+        :OLD.Salary,
+        :NEW.Salary,
+        SYSDATE
+    );
+END;
+/
+
+UPDATE Employee
+SET Salary = 50000
+WHERE EmpID = 101;
+
+SELECT * FROM Employee_Audit;

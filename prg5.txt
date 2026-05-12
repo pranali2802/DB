@@ -1,0 +1,12 @@
+CREATE TABLE Sales(
+    SaleID NUMBER PRIMARY KEY,
+    ProductName VARCHAR2(50),
+    Amount NUMBER
+);
+
+INSERT INTO Sales VALUES(1,'Laptop',50000);
+INSERT INTO Sales VALUES(2,'Mouse',1000);
+INSERT INTO Sales VALUES(3,'Keyboard',2000);
+
+SELECT SUM(Amount) AS TotalSales
+FROM Sales;

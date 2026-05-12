@@ -1,0 +1,22 @@
+CREATE TABLE Student(
+    RollNo NUMBER PRIMARY KEY,
+    Name VARCHAR2(50),
+    Marks NUMBER
+);
+
+INSERT INTO Student VALUES(1,'Rahul',70);
+INSERT INTO Student VALUES(2,'Sneha',30);
+INSERT INTO Student VALUES(3,'Amit',80);
+
+SELECT
+CASE
+    WHEN Marks >= 40 THEN 'Pass'
+    ELSE 'Fail'
+END AS Result,
+COUNT(*) AS TotalStudents
+FROM Student
+GROUP BY
+CASE
+    WHEN Marks >= 40 THEN 'Pass'
+    ELSE 'Fail'
+END;

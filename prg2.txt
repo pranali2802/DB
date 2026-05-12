@@ -1,0 +1,13 @@
+CREATE TABLE Employee(
+    EmpID NUMBER PRIMARY KEY,
+    Name VARCHAR2(50),
+    Department VARCHAR2(50),
+    Salary NUMBER
+);
+
+INSERT INTO Employee VALUES(101,'Raj','HR',25000);
+INSERT INTO Employee VALUES(102,'Priya','IT',45000);
+INSERT INTO Employee VALUES(103,'Karan','Sales',35000);
+
+SELECT * FROM Employee
+WHERE Salary > 30000;

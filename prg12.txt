@@ -1,0 +1,23 @@
+
+CREATE TABLE Customer(
+    CustomerID INT PRIMARY KEY,
+    Name VARCHAR(50)
+);
+
+CREATE TABLE Orders(
+    OrderID INT PRIMARY KEY,
+    CustomerID INT,
+    Amount INT,
+    FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID)
+);
+INSERT INTO Customer VALUES(1,ABC);
+INSERT INTO Customer VALUES(2,PQR);
+INSERT INTO Customer VALUES(3,XYZ);
+
+INSERT INTO Customer VALUES(101,1);
+INSERT INTO Customer VALUES(102,2,800);
+INSERT INTO Customer VALUES(103,3,400);
+SELECT COUNT(*) AS TotalOrders
+FROM Orders;
+SELECT COUNT(*) AS TotalOrders
+FROM Orders;
